@@ -6,7 +6,24 @@
 
 body {
     background: url(img/Fundo.jpg);
-    font-family: Bai Jamjuree;
+    font-family: "Bai Jamjuree", Arial, sans-serif;
+}
+
+main {
+    min-height: calc(100vh - 2rem);
+}
+
+main > h1,
+.instrucao {
+    text-align: center;
+}
+
+main > h1 {
+    margin: 2rem 1rem 0.25rem;
+}
+
+.instrucao {
+    margin: 0 1rem 1rem;
 }
 
 #container {
@@ -22,6 +39,12 @@ body {
     height: 20rem;
     flex-grow: 1;
     flex-basis: calc(33% - 6rem);
+    cursor: pointer;
+}
+
+.cartao:focus-visible {
+    outline: 4px solid #ffed4a;
+    outline-offset: 4px;
 }
 
 .cartao__conteudo {
