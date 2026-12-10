@@ -2,6 +2,9 @@ function criaCartao(categoria, pergunta, resposta) {
     let container = document.getElementById('container')
     let cartao = document.createElement('article')
     cartao.className = 'cartao'
+    cartao.tabIndex = 0
+    cartao.setAttribute('role', 'button')
+    cartao.setAttribute('aria-label', `${categoria}: ${pergunta}`)
 
     cartao.innerHTML = `
     <div class="cartao__conteudo">
@@ -14,14 +17,23 @@ function criaCartao(categoria, pergunta, resposta) {
     </div>
     </div>
     `
-    let perguntaEstaVisivel = true
     let respostaEstaVisivel = false
 
     function viraCartao() {
         respostaEstaVisivel = !respostaEstaVisivel
         cartao.classList.toggle('active', respostaEstaVisivel)
+        cartao.setAttribute(
+            'aria-label',
+            respostaEstaVisivel ? `${pergunta} Resposta: ${resposta}` : `${categoria}: ${pergunta}`
+        )
     }
     cartao.addEventListener('click', viraCartao)
+    cartao.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Enter' || evento.key === ' ') {
+            evento.preventDefault()
+            viraCartao()
+        }
+    })
 
 
     container.appendChild(cartao)
